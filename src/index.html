@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Freezium | Cold on purpose</title>
+<meta name="description" content="Freezium lives on Elysium. A glass-clear board covering the chain's busiest pools, plus a contract gate that opens once an address is announced.">
+<meta name="theme-color" content="#0072e9">
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+<link rel="apple-touch-icon" href="/img/logo-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Freezium">
+<meta property="og:title" content="Freezium | Cold on purpose">
+<meta property="og:description" content="Frost-themed token on Elysium with a live pool board.">
+<meta property="og:image" content="https://freezium.cash/img/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="modulepreload" href="/js/main.js">
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<a class="skip" href="#market">Jump past the header</a>
+
+<header class="topbar" id="top">
+  <div class="ca" id="ca-slot" data-state="absent">
+    <span class="ca-label">Contract</span>
+    <span class="ca-value" id="ca-value">Not announced yet</span>
+  </div>
+  <div class="floating-header">
+    <div class="header-bar">
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+        <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+      <a class="brand" href="#home" aria-label="Freezium home">
+        <span class="brand-mark"><img src="/img/logo-192.png" width="44" height="44" alt=""></span>
+        <span class="wordmark">FREEZIUM</span>
+      </a>
+    </div>
+  </div>
+  <div class="socials" id="socials"></div>
+</header>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Menu" aria-hidden="true">
+  <div class="drawer-head">
+    <span class="wordmark">FREEZIUM</span>
+    <button class="menu-toggle" id="menu-close" type="button" aria-label="Close menu">
+      <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <nav class="drawer-nav">
+    <a href="#home"><span class="nav-number">00</span>Top</a>
+    <a href="#mission"><span class="nav-number">01</span>Premise</a>
+    <a href="#market"><span class="nav-number">02</span>Market board</a>
+    <a href="#chain"><span class="nav-number">03</span>Chain facts</a>
+    <a href="#how"><span class="nav-number">04</span>Flow</a>
+    <a href="#gate"><span class="nav-number">05</span>Contract gate</a>
+    <a href="#faq"><span class="nav-number">06</span>Questions</a>
+  </nav>
+  <div class="menu-foot"><span data-tpl="Built on {chain.name}">Built on Elysium</span><span data-tpl="{chain.currency} gas">HYPE gas</span></div>
+</aside>
+
+<nav class="section-navigation" id="rail" aria-label="Page sections">
+  <a href="#home" aria-label="Top"><span>Top</span></a><a href="#mission" aria-label="Premise"><span>Premise</span></a><a href="#market" aria-label="Market board"><span>Market board</span></a><a href="#chain" aria-label="Chain facts"><span>Chain facts</span></a><a href="#how" aria-label="Flow"><span>Flow</span></a><a href="#gate" aria-label="Contract gate"><span>Contract gate</span></a><a href="#faq" aria-label="Questions"><span>Questions</span></a>
+</nav>
+
+<main>
+  <section class="hero" id="home">
+    <div class="hero-mesh" data-depth="0.04" aria-hidden="true">
+      <i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="blob b4"></i>
+    </div>
+    <div class="hero-grain" aria-hidden="true"></div>
+    <div class="hero-flake" data-depth="0.09" aria-hidden="true"><img src="/img/flake.png" alt="" width="960" height="960" fetchpriority="high"></div>
+    <div class="hero-crystals" data-depth="0.16" aria-hidden="true">
+      <i style="--x:12%;--y:30%;--s:10px;--d:0s"></i><i style="--x:84%;--y:24%;--s:14px;--d:-2s"></i>
+      <i style="--x:22%;--y:70%;--s:8px;--d:-4s"></i><i style="--x:74%;--y:66%;--s:11px;--d:-1s"></i>
+      <i style="--x:50%;--y:16%;--s:7px;--d:-3s"></i><i style="--x:92%;--y:52%;--s:9px;--d:-5s"></i>
+      <i style="--x:6%;--y:52%;--s:12px;--d:-6s"></i>
+    </div>
+    <canvas class="snow hero-snow" id="snow-hero" aria-hidden="true"></canvas>
+    <div class="hero-shade" aria-hidden="true"></div>
+
+    <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><span>Pause motion</span></button>
+    <div class="hero-eyebrow"><span class="eyebrow-line"></span><span data-tpl="{chain.name} / CHAIN {chain.chainId}">ELYSIUM / CHAIN 99901</span><span class="eyebrow-line"></span></div>
+    <div class="hero-coordinate" aria-hidden="true" data-tpl="{chain.chainIdHex} / {chain.currency}">0x1863d / HYPE</div>
+    <div class="hero-gate" aria-hidden="true"><span class="gate-bracket">[</span><span class="gate-bracket">]</span></div>
+    <div class="hero-top">
+      <h1>Cold on<br>purpose.</h1>
+    </div>
+    <div class="hero-bottom">
+      <p class="hero-sub"><span data-tpl="Freezium is a frost-bound token living on {chain.name}.">Freezium is a frost-bound token living on Elysium.</span> Watch the chain's busiest pools through one clear pane of ice.</p>
+      <div class="hero-actions">
+        <a class="box-action" href="#market">Open the board<span class="action-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a>
+        <span class="pill" id="status-pill" data-status="loading"><i class="live-dot"></i><span id="status-text">Connecting</span></span>
+      </div>
+    </div>
+    <div class="hero-footer">
+      <p data-tpl="Built on {chain.name}"><span>Built on Elysium</span></p>
+      <a href="#mission">Explore<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+    </div>
+  </section>
+
+  <div class="ticker" id="ticker" aria-label="Live pool ticker">
+    <div class="ticker-track" id="ticker-track"></div>
+  </div>
+
+  <section class="section-wrap mission" id="mission">
+    <div class="section-eyebrow reveal"><span>01</span><span>Premise</span><span class="tiny-cross">+</span></div>
+    <p class="mission-copy" id="mission-copy">Freezium keeps the noise out. Every busy pool on Elysium sits behind one clear pane, and <span class="blue-text">nothing on it is faked</span>.</p>
+    <div class="mission-bottom reveal"><p>Prices, volume and depth, straight from public indexers.</p><a class="box-action" href="#market">See the board<span class="action-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a></div>
+  </section>
+
+  <section class="section-wrap market" id="market">
+    <div class="section-eyebrow reveal"><span>02</span><span>Market board</span><span class="tiny-cross">+</span></div>
+    <div class="market-head">
+      <h2 class="section-title reveal">Ten rows.<br><span>One clear glance.</span></h2>
+      <div class="tabs reveal" role="tablist" aria-label="Sort the board">
+        <button role="tab" type="button" data-sort="volume" aria-selected="true">Volume</button>
+        <button role="tab" type="button" data-sort="change" aria-selected="false">Gain</button>
+        <button role="tab" type="button" data-sort="liquidity" aria-selected="false">Depth</button>
+        <i class="tab-thumb" aria-hidden="true"></i>
+      </div>
+    </div>
+    <div class="board reveal" id="board" role="table" aria-label="Elysium pools by 24 hour volume">
+      <div class="row head" role="row">
+        <span role="columnheader">#</span><span role="columnheader">Token</span><span role="columnheader" class="r">Price</span>
+        <span role="columnheader" class="r">24h</span><span role="columnheader" class="r">Volume</span><span role="columnheader" class="r">Liquidity</span><span role="columnheader" class="sr">Copy</span>
+      </div>
+      <div id="rows"></div>
+    </div>
+    <p class="board-note" id="board-note" role="status"></p>
+  </section>
+
+  <section class="section-wrap chain" id="chain">
+    <div class="section-eyebrow reveal"><span>03</span><span>Chain facts</span><span class="tiny-cross">+</span></div>
+    <div class="stats-grid">
+      <div class="reveal spot"><span class="stat-plus">+</span><span class="stat-label">Chain id</span><strong data-count="99901" data-count-reg="chain.chainId" data-fmt="int">99901</strong><p>The number your wallet needs before it can speak to Elysium.</p></div>
+      <div class="reveal spot"><span class="stat-plus">+</span><span class="stat-label">Gas currency</span><strong data-tpl="{chain.currency}">HYPE</strong><p data-tpl="Every transaction on this chain is paid for in {chain.currency}.">Every transaction on this chain is paid for in HYPE.</p></div>
+      <div class="reveal spot"><span class="stat-plus">+</span><span class="stat-label">Board volume, 24h</span><strong id="stat-volume" data-fmt="usd">&mdash;</strong><p>Combined turnover across every pool listed in the board.</p></div>
+    </div>
+  </section>
+
+  <section class="section-wrap how" id="how">
+    <div class="section-eyebrow reveal"><span>04</span><span>Flow</span><span class="tiny-cross">+</span></div>
+    <div class="how-layout">
+      <div>
+        <h2 class="section-title reveal">Three moves.<br><span>No friction.</span></h2>
+        <div class="how-tabs reveal" role="tablist" aria-orientation="vertical" id="how-tabs">
+          <button class="how-trigger" role="tab" type="button" data-step="0" data-active aria-selected="true"><span class="step-no">01</span><span><strong>Watch the chain</strong><p>The board pulls Elysium's hottest pools every minute and rests when you look away.</p></span></button>
+          <button class="how-trigger" role="tab" type="button" data-step="1" aria-selected="false"><span class="step-no">02</span><span><strong>Wait for the gate</strong><p>The instant an address is announced, it locks into a strip above everything else.</p></span></button>
+          <button class="how-trigger" role="tab" type="button" data-step="2" aria-selected="false"><span class="step-no">03</span><span><strong>Connect your wallet</strong><p>Copy the network details, then check everything against the explorer yourself.</p></span></button>
+        </div>
+      </div>
+      <div class="feature reveal" id="how-panel" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="section-wrap gate" id="gate">
+    <div class="section-eyebrow reveal"><span>05</span><span>Contract gate</span><span class="tiny-cross">+</span></div>
+    <div class="gate-grid">
+      <div class="gate-copy reveal">
+        <h2 class="section-title">Two states.<br><span>Both are wired.</span></h2>
+        <p>Nothing here is faked. Until any contract exists, row one holds a quiet placeholder and the address strip admits it. Once one exists, a single record flips and both places fill themselves.</p>
+      </div>
+      <div class="gate-cards">
+        <article class="gate-card spot reveal" id="gate-absent"><span class="up-to">Before announcement</span><div class="rate">Sealed</div><h3>Placeholder row</h3><p>Brand mark in slot one, dots where numbers will go, nothing to click.</p></article>
+        <article class="gate-card spot reveal" id="gate-stated"><span class="up-to">After announcement</span><div class="rate">Open</div><h3>Pinned row</h3><p>Own pair fetched live, pinned above the field, any twin vanishes from rows below.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-wrap faq" id="faq">
+    <div class="faq-title">
+      <div class="section-eyebrow reveal"><span>06</span><span>Questions</span><span class="tiny-cross">+</span></div>
+      <h2 class="section-title reveal">Short answers.</h2>
+    </div>
+    <div class="faq-list reveal" id="faq-list">
+      <div class="faq-item"><button class="faq-trigger" type="button" aria-expanded="false"><span class="faq-index">01</span><span class="q">What is Freezium?</span><span class="faq-plus" aria-hidden="true">+</span></button><div class="faq-answer"><div>A frost-themed token for Elysium, wrapped in a site that tracks live market activity around it.</div></div></div>
+      <div class="faq-item"><button class="faq-trigger" type="button" aria-expanded="false"><span class="faq-index">02</span><span class="q">Where does the address live?</span><span class="faq-plus" aria-hidden="true">+</span></button><div class="faq-answer"><div>Nowhere yet, because none has been announced. The strip across the very top fills with the full address the moment one is.</div></div></div>
+      <div class="faq-item"><button class="faq-trigger" type="button" aria-expanded="false"><span class="faq-index">03</span><span class="q">Does the board wait for the contract?</span><span class="faq-plus" aria-hidden="true">+</span></button><div class="faq-answer"><div>No. The pool board runs on its own source and never sleeps. Only the pinned first row waits for an address.</div></div></div>
+      <div class="faq-item"><button class="faq-trigger" type="button" aria-expanded="false"><span class="faq-index">04</span><span class="q">Where do the numbers come from?</span><span class="faq-plus" aria-hidden="true">+</span></button><div class="faq-answer"><div>Public indexers: GeckoTerminal for the field of pools and DexScreener for the pinned token. If a source goes quiet, the last good figures stay on screen.</div></div></div>
+      <div class="faq-item"><button class="faq-trigger" type="button" aria-expanded="false"><span class="faq-index">05</span><span class="q">How current is each figure?</span><span class="faq-plus" aria-hidden="true">+</span></button><div class="faq-answer"><div>It refreshes every sixty seconds while this tab is in view, pauses when you leave, and catches up the moment you return.</div></div></div>
+      <div class="faq-item"><button class="faq-trigger" type="button" aria-expanded="false"><span class="faq-index">06</span><span class="q">Is any of this advice?</span><span class="faq-plus" aria-hidden="true">+</span></button><div class="faq-answer"><div>No. It displays third-party data. Verify everything yourself in the explorer before acting.</div></div></div>
+    </div>
+  </section>
+
+  <section class="closing" id="closing">
+    <canvas class="snow" id="snow" aria-hidden="true"></canvas>
+    <div class="closing-top" aria-hidden="true"><span data-tpl="{chain.name}">Elysium</span><span data-tpl="CHAIN {chain.chainId}">CHAIN 99901</span></div>
+    <div class="closing-inner">
+      <img src="/img/flake.png" alt="" width="160" height="160" loading="lazy" class="closing-flake">
+      <h2 class="reveal">Stay frosty.</h2>
+      <a class="box-action reveal" href="#home">Ascend<span class="action-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span></a>
+    </div>
+    <div class="closing-bottom" aria-hidden="true"><span data-tpl="{chain.currency} gas">HYPE gas</span><span data-tpl="{project.domain}">freezium.cash</span></div>
+  </section>
+</main>
+
+<footer class="section-wrap footer">
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo"><span class="brand-mark"><img src="/img/logo-192.png" width="37" height="37" alt=""></span>FREEZIUM</div>
+      <p>Frost-bound token on Elysium.<br>Market figures come from public indexers and are shown as received.</p>
+    </div>
+    <nav aria-label="Footer"><a href="#market">Board</a><a href="#chain">Chain</a><a href="#gate">Gate</a><a href="#faq">Questions</a></nav>
+  </div>
+  <div class="footer-bottom"><span>&copy; FREEZIUM</span><span data-tpl="{project.domain}">freezium.cash</span></div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>
